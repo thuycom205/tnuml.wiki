@@ -24,3 +24,15 @@ Normal merge conflict for 'model_per_view/lib/ui/views/cart/AlepayWebView.dart':
 4 files to edit
 
 Deleted merge conflict for 'model_per_view/lib/utils/permission/LocationUtility.dart':
+
+
+
+index 876dd750f..34592c821 100755
+--- a/packages/flutter_tools/bin/xcode_backend.sh
++++ b/packages/flutter_tools/bin/xcode_backend.sh
+@@ -141,11 +141,11 @@ BuildApp() {
+     mkdir "${derived_dir}/engine"
+     RunCommand cp -r -- "${flutter_podspec}" "${derived_dir}/engine"
+     RunCommand cp -r -- "${flutter_framework}" "${derived_dir}/engine"
+-    RunCommand find "${derived_dir}/engine/Flutter.framework" -type f -exec chmod a-w "{}" \;
++    RunCommand find "${derived_dir}/engine/Flutter.framework" -type f -iname '.h' -exec chmod a-w "{}" \;
